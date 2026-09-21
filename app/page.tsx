@@ -11,36 +11,7 @@ const DEVELOPER_LINKEDIN = "https://www.linkedin.com/in/eren-kandemir-0b6491290/
 const events = [
   
   
-  {
-    day: "17",
-    month: "SEP",
-    tag: "SPORT",
-    title: "Netball Taster",
-    text: "Join First Past the Post for a casual, low-pressure netball session and meet the team.",
-    meta: "17:00–18:00 · Covered Courts",
-    cta: "No ticket needed",
-    href: null,
-  },
-  {
-    day: "19",
-    month: "SEP",
-    tag: "SPORT",
-    title: "IM Cricket Taster",
-    text: "Join The Spin Doctors for a relaxed cricket taster ahead of the intramural season.",
-    meta: "Time & location TBC",
-    cta: "No ticket needed",
-    href: null,
-  },
-  {
-    day: "20",
-    month: "SEP",
-    tag: "SPORT",
-    title: "Bandis Football Taster",
-    text: "Meet Bercow’s Bandicoots for a football taster as part of PolSoc’s intramural football programme.",
-    meta: "11:00–12:00 · The Rubber Crumb",
-    cta: "No ticket needed",
-    href: null,
-  },
+  
   {
     day: "24",
     month: "SEP",
@@ -48,7 +19,18 @@ const events = [
     title: "Back to School Social",
     text: "Our first full-society social of the year at The Cocktail Club, with half-price drinks all night.",
     meta: "19:30–late · The Cocktail Club",
-    cta: "Tickets out at 5PM today",
+    cta: "SOLD OUT",
+    href: FIXR_ORGANISER,
+  },
+
+  {
+    day: "29",
+    month: "SEP",
+    tag: "SOCIAL",
+    title: "Wild West Social",
+    text: "Polsoc returns to castle street for our wild west social... get your cowboy hats ready!",
+    meta: "19:45–10:45 · Castle street | Timepiece",
+    cta: "Tickets out soon...",
     href: FIXR_ORGANISER,
   },
 ];
