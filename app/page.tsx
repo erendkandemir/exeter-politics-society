@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 
 const FIXR_ORGANISER = "https://fixr.co/organiser/962072334";
 const FRESHERS_FIXR =
@@ -8,30 +9,162 @@ const FRESHERS_FIXR =
 
 const DEVELOPER_LINKEDIN = "https://www.linkedin.com/in/eren-kandemir-0b6491290/";
 
-const events = [
-  
-  
-  
-  {
-    day: "24",
-    month: "SEP",
-    tag: "SOCIAL",
-    title: "Back to School Social",
-    text: "Our first full-society social of the year at The Cocktail Club, with half-price drinks all night.",
-    meta: "19:30–late · The Cocktail Club",
-    cta: "SOLD OUT",
-    href: FIXR_ORGANISER,
-  },
+type PolSocEvent = {
+  month: string;
+  day: string;
+  tag: string;
+  title: string;
+  text: string;
+  meta: string;
+  cta: "N/A" | "Sold Out";
+  href?: string;
+};
 
+const events: PolSocEvent[] = [
   {
+    month: "APR",
+    day: "19–22",
+    tag: "Trip",
+    title: "PolSoc Trip to Budapest",
+    text: "19–22 April 2027 · 4 days",
+    meta: "Budapest, Hungary",
+    cta: "Sold Out",
+  },
+  {
+    month: "DEC",
+    day: "08",
+    tag: "Formal",
+    title: "PolSoc Winter Ball",
+    text: "PolSoc formal · 2026",
+    meta: "Exeter Castle",
+    cta: "N/A",
+  },
+  {
+    month: "DEC",
+    day: "06",
+    tag: "Charity",
+    title: "Academic Societies 5K Charity Run",
+    text: "Charity event · 2026",
+    meta: "Exeter Quay",
+    cta: "N/A",
+  },
+  {
+    month: "DEC",
+    day: "01",
+    tag: "Social",
+    title: "Iconic Duos and Trios",
+    text: "PolSoc social · 2026",
+    meta: "Castle Street",
+    cta: "N/A",
+  },
+  {
+    month: "NOV",
     day: "29",
+    tag: "Charity",
+    title: "Law Society vs Politics Society Charity Netball",
+    text: "Charity event · 2026",
+    meta: "Streatham Sports Park",
+    cta: "N/A",
+  },
+  {
+    month: "NOV",
+    day: "24",
+    tag: "Social",
+    title: "Musicians Social",
+    text: "PolSoc social · 2026",
+    meta: "Castle Street",
+    cta: "N/A",
+  },
+  {
+    month: "NOV",
+    day: "03",
+    tag: "Social",
+    title: "Halloween Social",
+    text: "PolSoc social · 2026",
+    meta: "Castle Street",
+    cta: "N/A",
+  },
+  {
+    month: "OCT",
+    day: "20",
+    tag: "Social",
+    title: "Casino Night",
+    text: "PolSoc social · 2026",
+    meta: "The Cocktail Club",
+    cta: "N/A",
+  },
+  {
+    month: "OCT",
+    day: "15",
+    tag: "Careers",
+    title: "Careers in Public Policy and Government",
+    text: "Careers event · 2026",
+    meta: "Streatham Campus",
+    cta: "N/A",
+  },
+  {
+    month: "OCT",
+    day: "15",
+    tag: "Academic",
+    title: "Politics Societies Showcase",
+    text: "Academic event · 2026",
+    meta: "Streatham Campus",
+    cta: "N/A",
+  },
+  {
+    month: "OCT",
+    day: "13",
+    tag: "Social",
+    title: "Tacky Tourists Social",
+    text: "PolSoc social · 2026",
+    meta: "Castle Street",
+    cta: "N/A",
+  },
+  {
+    month: "OCT",
+    day: "06",
+    tag: "Social",
+    title: "Oktoberfest Social",
+    text: "PolSoc social · 2026",
+    meta: "Castle Street",
+    cta: "N/A",
+  },
+  {
+    month: "OCT",
+    day: "03",
+    tag: "Academic",
+    title: "Alumni Careers Talk",
+    text: "Academic event · 2026",
+    meta: "Streatham Campus",
+    cta: "N/A",
+  },
+  {
     month: "SEP",
-    tag: "SOCIAL",
+    day: "29",
+    tag: "Social",
     title: "Wild West Social",
-    text: "Polsoc returns to castle street for our wild west social... get your cowboy hats ready!",
-    meta: "19:45–10:45 · Castle street | Timepiece",
-    cta: "Tickets out soon...",
-    href: FIXR_ORGANISER,
+    text: "PolSoc social · 2026",
+    meta: "Castle Street",
+    cta: "N/A",
+  },
+  {
+    month: "SEP",
+    day: "24",
+    tag: "Social",
+    title: "Back to School Social",
+    text: "PolSoc social · 2026",
+    meta: "The Cocktail Club",
+    cta: "N/A",
+  },
+  {
+    month: "SEP",
+    day: "15",
+    tag: "Social",
+    title: "Freshers' Ice Breaker Social",
+    text: "PolSoc social · 2026",
+    meta: "The Cocktail Club",
+    cta: "N/A",
+    href: FRESHERS_FIXR,
   },
 ];
 
@@ -135,6 +268,9 @@ function ImageSpace({
 }
 
 export default function Home() {
+  const [showAllEvents, setShowAllEvents] = useState(false);
+  const visibleEvents = showAllEvents ? events : events.slice(0, 3);
+
   return (
     <main>
       <header className="siteNav">
@@ -162,7 +298,7 @@ export default function Home() {
           <a href="#partners">Partners</a>
         </nav>
 
-        <a className="joinNav" href={FIXR_ORGANISER} target="_blank">
+        <a className="joinNav" href={FIXR_ORGANISER} target="_blank" rel="noopener noreferrer">
           Tickets on FIXR ↗
         </a>
       </header>
@@ -190,7 +326,7 @@ export default function Home() {
               </p>
 
               <div className="actions">
-                <a className="blackBtn" href={FIXR_ORGANISER} target="_blank">
+                <a className="blackBtn" href={FIXR_ORGANISER} target="_blank" rel="noopener noreferrer">
                   Browse FIXR <span>↗</span>
                 </a>
 
@@ -236,19 +372,19 @@ export default function Home() {
 
       <section className="freshersBanner">
         <div>
-          <span className="bannerTag">NEXT EVENT</span>
-          <strong>Back to School Social</strong>
+          <span className="bannerTag">Upcoming</span>
+          <strong>Polsoc Trip to Budapest</strong>
         </div>
 
         <div className="bannerMeta">
-          <span>Thursday 24th SEPTEMBER</span>
-          <span>19:30–late</span>
-          <span>THE COCKTAIL CLUB</span>
-          <span>SOCIETY EVENT</span>
+          <span>19th-22nd April 2027</span>
+          <span>4 days</span>
+          <span>Budapest, Hungary</span>
+          <span>Trip Abroad</span>
         </div>
 
         <a href="#events">
-          Freshers week ↓
+          More news ↓
         </a>
       </section>
 
@@ -320,29 +456,29 @@ export default function Home() {
           <div>
             <div className="kicker">02 — WHAT&apos;S ON</div>
             <h2>
-              Upcoming
+              Polsoc
               <br />
-              events.
+              News.
             </h2>
           </div>
 
           <div className="headingLinks">
-            <a className="underLink" href={FIXR_ORGANISER} target="_blank">
+            <a className="underLink" href={FIXR_ORGANISER} target="_blank" rel="noopener noreferrer">
               All tickets on FIXR ↗
             </a>
 
             <a
               className="underLink"
               href="https://www.instagram.com/exepolsoc/"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
             >
               Latest on Instagram ↗
             </a>
           </div>
         </div>
 
-        <div className="eventList">
-          {events.map((event) => {
+        <div className="eventList" id="polsoc-event-list">
+          {visibleEvents.map((event) => {
             const content = (
               <>
                 <div className="date">
@@ -372,7 +508,7 @@ export default function Home() {
               <a
                 className="event"
                 href={event.href}
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 key={event.title}
               >
                 {content}
@@ -384,6 +520,23 @@ export default function Home() {
             );
           })}
         </div>
+
+        {events.length > 3 && (
+          <div style={{ display: "flex", justifyContent: "center", margin: "24px 0" }}>
+            <button
+              type="button"
+              className="outlineBtn"
+              aria-expanded={showAllEvents}
+              aria-controls="polsoc-event-list"
+              onClick={() => setShowAllEvents((previous) => !previous)}
+              style={{ font: "inherit", cursor: "pointer" }}
+            >
+              {showAllEvents
+                ? "Show fewer events ↑"
+                : `Show all events (${events.length - 3} more) ↓`}
+            </button>
+          </div>
+        )}
 
         <div className="eventFoot">
           <strong>Something every week.</strong>
@@ -476,7 +629,7 @@ export default function Home() {
 
             <a
               href="https://www.instagram.com/inpoliticalterms/"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               className="lightLink"
             >
               @inpoliticalterms ↗
@@ -602,7 +755,7 @@ export default function Home() {
           {sports.map((sport) => (
             <a
               href={sport.link}
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               className="sportCard"
               key={sport.name}
             >
@@ -658,7 +811,7 @@ export default function Home() {
                 <span>INSTAGRAM</span>
                 <a
                   href="https://www.instagram.com/exepolsoc.welfare/"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   @exepolsoc.welfare ↗
                 </a>
@@ -751,14 +904,14 @@ export default function Home() {
             </p>
 
             <div className="joinButtons">
-              <a className="blackBtn wide" href={FIXR_ORGANISER} target="_blank">
+              <a className="blackBtn wide" href={FIXR_ORGANISER} target="_blank" rel="noopener noreferrer">
                 Browse events on FIXR <span>↗</span>
               </a>
 
               <a
                 className="outlineBtn wide"
                 href="https://my.exeterguild.com/groups/C7B6R/politics-society"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
               >
                 Join through Exeter Guild <span>↗</span>
               </a>
@@ -783,27 +936,27 @@ export default function Home() {
         </div>
 
         <div className="footerLinks">
-          <a href={FIXR_ORGANISER} target="_blank">
+          <a href={FIXR_ORGANISER} target="_blank" rel="noopener noreferrer">
             FIXR ↗
           </a>
-          <a href="https://www.instagram.com/exepolsoc/" target="_blank">
+          <a href="https://www.instagram.com/exepolsoc/" target="_blank" rel="noopener noreferrer">
             Main Instagram ↗
           </a>
           <a
             href="https://www.instagram.com/exepolsoc.welfare/"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
           >
             Welfare ↗
           </a>
           <a
             href="https://www.instagram.com/inpoliticalterms/"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
           >
             Podcast ↗
           </a>
           <a
             href="https://my.exeterguild.com/groups/C7B6R/politics-society"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
           >
             Exeter Guild ↗
           </a>
